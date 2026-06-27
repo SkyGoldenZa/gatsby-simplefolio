@@ -26,7 +26,7 @@ const Projects = () => {
     <section id="projects">
       <Container>
         <div className="project-wrapper">
-          <Title title="Projects" />
+          <Title title="Projects" subtitle="Selected work and side projects." />
           {projects.map((project) => {
             const { title, info, info2, url, repo, img, id } = project;
 
@@ -49,25 +49,27 @@ const Projects = () => {
                         </p>
                         <p className="mb-4">{info2 || ''}</p>
                       </div>
-                      <a
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="cta-btn cta-btn--hero"
-                        href={url || '#!'}
-                      >
-                        See Live
-                      </a>
-
-                      {repo && (
+                      <div className="project-actions">
                         <a
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="cta-btn text-color-main"
-                          href={repo}
+                          className="cta-btn cta-btn--hero"
+                          href={url || '#!'}
                         >
-                          Source Code
+                          See Live
                         </a>
-                      )}
+
+                        {repo && (
+                          <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="cta-btn cta-btn--outline"
+                            href={repo}
+                          >
+                            Source Code
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </Fade>
                 </Col>
@@ -89,17 +91,17 @@ const Projects = () => {
                         <Tilt
                           options={{
                             reverse: false,
-                            max: 8,
+                            max: 4,
                             perspective: 1000,
-                            scale: 1,
-                            speed: 300,
+                            scale: 1.02,
+                            speed: 400,
                             transition: true,
                             axis: null,
                             reset: true,
                             easing: 'cubic-bezier(.03,.98,.52,.99)',
                           }}
                         >
-                          <div data-tilt className="thumbnail rounded">
+                          <div data-tilt className="thumbnail">
                             <ProjectImg alt={title} filename={img} />
                           </div>
                         </Tilt>

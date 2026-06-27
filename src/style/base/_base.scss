@@ -1,8 +1,30 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   font-size: 62.5%;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Inter', sans-serif;
   text-align: center;
+  background-color: $dark-grey;
+  color: $dark-blue-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba($primary-color, 0.3);
+  color: $white-color;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
 }

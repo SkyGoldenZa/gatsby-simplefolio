@@ -1,17 +1,37 @@
 // COLORS
-$primary-color: #02aab0;
-$secondary-color: #00cdac;
+$primary-color: #6366f1;
+$secondary-color: #a855f7;
+$accent-color: #22d3ee;
 
-// $primary-color: #7f449d;
-// $secondary-color: #793fc1;
+$white-color: #ffffff;
+$off-white: #f8fafc;
 
-$white-color: #fff;
+$dark-grey: #0f0f12;
+$surface: #18181b;
+$surface-elevated: #27272a;
+$border-color: rgba(255, 255, 255, 0.08);
 
-$dark-grey: #333333;
-
-$dark-blue-text: #272341; // For Headings
+$dark-blue-text: #fafafa;
+$muted-text: #a1a1aa;
 
 // FONT SIZE
 $default-font-size: 1.6rem;
-$big-font-size: 4rem;
-$mid-font-size: 2.5rem;
+$big-font-size: 4.8rem;
+$mid-font-size: 2.4rem;
+
+// DESIGN TOKENS
+$radius-sm: 0.8rem;
+$radius-md: 1.2rem;
+$radius-lg: 2rem;
+$radius-full: 9999px;
+
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4);
+$shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.5);
+$shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
+
+$transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+$max-content-width: 114rem;

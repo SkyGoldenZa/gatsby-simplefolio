@@ -24,24 +24,41 @@ const Header = () => {
   return (
     <section id="hero" className="jumbotron">
       <Container>
-        <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={500} distance="30px">
-          <h1 className="hero-title">
-            {title || 'Hi, my name is'}{' '}
-            <span className="text-color-main">{name || 'Your Name'}</span>
-            <br />
-            {subtitle || "I'm the Unknown Developer."}
-          </h1>
-        </Fade>
-        <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={1000} distance="30px">
-          <p className="hero-cta">
-            <span className="cta-btn cta-btn--hero">
-              <Link to="about" smooth duration={1000}>
-                {cta || 'Know more'}
-              </Link>
-            </span>
-          </p>
-        </Fade>
+        <div className="hero-content">
+          <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={300} distance="30px">
+            <p className="hero-eyebrow">Available for opportunities</p>
+          </Fade>
+          <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={500} distance="30px">
+            <h1 className="hero-title">
+              {title || 'Hi, my name is'}{' '}
+              <span className="text-color-main">{name || 'Your Name'}</span>
+            </h1>
+          </Fade>
+          <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={700} distance="30px">
+            <p className="hero-subtitle">
+              {subtitle || "I'm a developer crafting thoughtful digital experiences."}
+            </p>
+          </Fade>
+          <Fade left={isDesktop} bottom={isMobile} duration={1000} delay={900} distance="30px">
+            <p className="hero-cta">
+              <span className="cta-btn cta-btn--hero">
+                <Link to="projects" smooth duration={1000}>
+                  {cta || 'View my work'}
+                </Link>
+              </span>
+              <span className="cta-btn cta-btn--resume">
+                <Link to="contact" smooth duration={1000}>
+                  Contact me
+                </Link>
+              </span>
+            </p>
+          </Fade>
+        </div>
       </Container>
+      <div className="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div className="hero-scroll__line" />
+      </div>
     </section>
   );
 };

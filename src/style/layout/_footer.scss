@@ -1,38 +1,35 @@
 .footer {
   background-color: $dark-grey;
   color: $white-color;
-  padding: 4.8rem 0;
+  padding: 5.6rem 0 3.2rem;
+  border-top: 1px solid $border-color;
 
   @include respond(phone) {
-    border: 0px;
+    padding: 4rem 0 2.4rem;
   }
 
   &__text {
-    color: darken(white, 50%);
+    color: $muted-text;
     font-size: 1.3rem;
 
     a {
-      color: darken(white, 50%);
+      color: $muted-text;
       font-size: 1.3rem;
-      transition: all 0.4s;
-      display: inline-block;
-      background-color: $dark-grey;
+      transition: color $transition-base;
 
       &:hover,
       &:active {
         color: $primary-color;
-        -webkit-box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
-        box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.15);
+        box-shadow: none;
       }
     }
   }
 
   & hr {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
+    margin: 2.4rem auto;
     border: 0;
-    width: 50%;
-    border-top: 2px solid rgba(255, 255, 255, 0.1);
+    width: 6rem;
+    border-top: 1px solid $border-color;
   }
 }
 
@@ -40,31 +37,63 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
+  gap: 0.8rem;
 
   a {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    color: $white-color;
-    font-size: 3rem;
-    width: 5rem;
-    height: 5rem;
-    margin: $default-font-size $default-font-size;
-    transition: all 0.2s ease-in;
+    color: $muted-text;
+    font-size: 1.8rem;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    background: $surface;
+    transition: all $transition-base;
 
     &:hover {
-      transform: translateY(-2px);
+      color: $white-color;
+      background: $primary-color;
+      border-color: $primary-color;
+      transform: translateY(-3px);
+      box-shadow: $shadow-glow;
     }
   }
 }
 
-.back-to-top i {
-  color: $white-color;
-  margin: 1rem 0 $default-font-size;
-  transition: all 0.2s ease-in;
-  cursor: pointer;
+.back-to-top {
+  display: inline-flex;
 
-  &:hover {
-    transform: translateY(-2px);
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    background: $surface;
+    transition: all $transition-base;
+  }
+
+  i {
+    color: $muted-text;
+    margin: 0;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $white-color;
+    }
+  }
+
+  a:hover {
+    background: $surface-elevated;
+    border-color: rgba($primary-color, 0.4);
+    transform: translateY(-3px);
+
+    i {
+      color: $primary-color;
+    }
   }
 }

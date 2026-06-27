@@ -1,36 +1,55 @@
 #contact {
-  background-image: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
-  -webkit-clip-path: polygon(0 15vh, 100% 0, 100% 100%, 0 100%);
-  clip-path: polygon(0 15vh, 100% 0, 100% 100%, 0 100%);
-  padding: 15rem 0 10rem 0;
-  margin-top: -15rem;
-  margin-bottom: -1px;
-  color: $white-color;
+  background: $surface;
+  border-top: 1px solid $border-color;
+  padding: 12rem 0;
+  color: $dark-blue-text;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba($primary-color, 0.12), transparent);
+    pointer-events: none;
+  }
 
   @include respond(tab-land) {
-    padding: 10rem 0;
-    clip-path: none;
-    margin-top: 0;
-    -webkit-clip-path: none;
+    padding: 8rem 0;
   }
 
   .contact-wrapper {
-    margin-top: 3.2rem;
-    padding: 0 2rem;
-    backface-visibility: hidden;
+    position: relative;
+    z-index: 1;
+    margin-top: 2rem;
+    padding: 5.6rem 4rem;
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: $radius-lg;
+    border: 1px solid $border-color;
+    background: rgba($dark-grey, 0.6);
+    backdrop-filter: blur(16px);
+    box-shadow: $shadow-md;
 
-    &__text {
-      margin-bottom: 2.5rem;
+    @include respond(phone) {
+      padding: 3.6rem 2.4rem;
     }
 
-    &__text,
-    a {
+    &__text {
+      margin-bottom: 3.2rem;
       font-size: 2.4rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: $muted-text;
 
-      // Responsive for contact text
       @include respond(phone) {
-        font-size: 2rem;
+        font-size: 1.9rem;
       }
+    }
+
+    a {
+      font-size: 1.5rem;
     }
   }
 }

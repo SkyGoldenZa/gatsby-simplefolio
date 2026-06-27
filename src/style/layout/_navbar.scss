@@ -1,0 +1,94 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.6rem 0;
+  transition: all $transition-base;
+
+  &--scrolled {
+    padding: 1.2rem 0;
+    background: rgba($dark-grey, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid $border-color;
+    box-shadow: $shadow-sm;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: $max-content-width;
+    margin: 0 auto;
+    padding: 0 5.6rem;
+
+    @include respond(phone) {
+      padding: 0 2rem;
+    }
+  }
+
+  &__logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: $dark-blue-text;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $primary-color;
+    }
+
+    span {
+      background-image: linear-gradient(135deg, $primary-color, $secondary-color);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  &__links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include respond(tab-port) {
+      display: none;
+    }
+  }
+
+  &__link {
+    a {
+      display: block;
+      padding: 0.8rem 1.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: $muted-text;
+      border-radius: $radius-full;
+      transition: all $transition-base;
+      cursor: pointer;
+
+      &:hover {
+        color: $dark-blue-text;
+        background: rgba($white-color, 0.05);
+      }
+    }
+  }
+
+  &__cta {
+    @include respond(tab-port) {
+      display: none;
+    }
+
+    a {
+      padding: 0.8rem 2rem;
+      font-size: 1.4rem;
+    }
+  }
+}
